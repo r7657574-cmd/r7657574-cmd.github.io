@@ -1,253 +1,189 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ruilin Wang's research portfolio: structure-guided agents, theory-to-method design, and intent-aware graph repair.">
-  <meta name="theme-color" content="#f4f1e8">
-  <title>Ruilin Wang — Research Portfolio</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="王瑞麟 Ruilin Wang，中国科学院大学。Theory2Method 提出一种科学发现范式。理论推导改变算法设计，实验中的反例、误差与计算成本又推动理论修订。">
+  <title>王瑞麟 · Ruilin Wang</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" data-header>
-    <a class="brand" href="#top" aria-label="Ruilin Wang, home">
-      <span class="brand-mark" aria-hidden="true">RW</span>
-      <span>Ruilin Wang</span>
-    </a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#directions">Directions</a>
-      <a href="#contact">Contact</a>
+<body id="top">
+  <a href="#main" class="skip"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
+  <header class="wrap masthead">
+    <a class="wordmark" href="#top" aria-label="Ruilin Wang"><i>R</i><span>W</span></a>
+    <nav>
+      <a href="#theory2method"><span lang="zh-CN">研究主线</span><span lang="en">Research</span></a>
+      <a href="#work"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
+      <a href="#about"><span lang="zh-CN">教育经历</span><span lang="en">Education</span></a>
+      <a href="#contact"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
     </nav>
+    <button id="language" type="button" hidden>English</button>
   </header>
-
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy reveal">
-        <h1>Find the structure that makes hard problems solvable.</h1>
-        <p class="hero-lede">
-          I study how agents turn theory, experience, and graph structure into methods for
-          hard problems—while keeping assumptions, choices, and failures open to inspection.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore the work</a>
-          <a class="button button-quiet" href="https://github.com/r7657574-cmd" rel="me">GitHub ↗</a>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1>
+          <span lang="zh-CN">王瑞麟 <small>Ruilin Wang</small></span>
+          <span lang="en">Ruilin Wang <small>王瑞麟</small></span>
+        </h1>
+        <p class="affiliation" lang="zh-CN">中国科学院大学 · 数学与应用数学</p>
+        <p class="affiliation" lang="en">Mathematics and Applied Mathematics<br>University of Chinese Academy of Sciences</p>
+        <p class="lead" lang="zh-CN">我的研究方向是科研智能体、科学计算和大模型后训练。</p>
+        <p class="lead" lang="en">I study AI agents for science, scientific computing and language model post-training.</p>
+        <p lang="zh-CN">我提出的 <a href="#theory2method">Theory2Method</a> 把理论推导和算法实验组织成一个研究循环。智能体从数学理论中推导出可用程序检验的假设，据此设计算法。运行中出现的反例、误差和计算成本，又会引出新的数学问题，推动理论修订。</p>
+        <p lang="en">I proposed <a href="#theory2method">Theory2Method</a> to bring mathematical reasoning and computational experiments into one research loop. Agents derive hypotheses they can test in code and use them to design algorithms. Counterexamples, errors and computational costs raise new mathematical questions and guide revisions to the theory.</p>
+        <div class="links">
+          <a href="mailto:wangruilin231@mails.ucas.ac.cn"><span lang="zh-CN">学术邮箱</span><span lang="en">Email</span><span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/r7657574-cmd" rel="me">GitHub<span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <div class="hero-diagram reveal" aria-label="Evidence, structure, method, and validation research loop">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="diagram-node node-evidence"><span>01</span>Evidence</div>
-        <div class="diagram-node node-structure"><span>02</span>Structure</div>
-        <div class="diagram-node node-decision"><span>03</span>Method</div>
-        <div class="diagram-node node-execution"><span>04</span>Validation</div>
-        <div class="diagram-core">STRUCTURE<br>LOOP</div>
+      <section id="trace" class="trace" aria-labelledby="trace-title">
+        <div class="trace-heading">
+          <h2 id="trace-title"><span lang="zh-CN">Theory2Method 研究过程</span><span lang="en">Theory2Method in action</span></h2>
+          <span id="position" aria-hidden="true"></span>
+        </div>
+        <div class="loops" hidden>
+          <button type="button" data-loop="main" aria-controls="stages"><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></button>
+          <button type="button" data-loop="theory" aria-controls="stages"><span lang="zh-CN">理论循环</span><span lang="en">Theory</span></button>
+          <button type="button" data-loop="method" aria-controls="stages"><span lang="zh-CN">方法循环</span><span lang="en">Method</span></button>
+        </div>
+        <div class="trace-body">
+          <div id="stages" hidden></div>
+          <div class="record" id="record" aria-live="polite" aria-atomic="true">
+            <h3 id="action">理论推导与算法设计</h3>
+            <p id="purpose">根据理论推导设计算法，再从求解结果中提出新的数学问题。</p>
+            <h4><span lang="zh-CN">依据</span><span lang="en">Evidence</span></h4>
+            <p id="evidence">定理前提、证明、程序和实验记录。</p>
+            <h4><span lang="zh-CN">如何修订</span><span lang="en">Revision</span></h4>
+            <p id="revision">遇到反例时检查理论假设，推导仍成立时改进实现。</p>
+          </div>
+        </div>
+        <div class="routes" hidden>
+          <button type="button" id="branch"></button>
+          <button type="button" id="next"></button>
+        </div>
+      </section>
+    </section>
+
+    <section id="theory2method" class="section core">
+      <div class="section-heading">
+        <p class="eyebrow"><span lang="zh-CN">科学发现范式</span><span lang="en">A framework for scientific discovery</span></p>
+        <h2>Theory<span>2</span>Method</h2>
+      </div>
+      <div class="steps">
+        <article>
+          <h3><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></h3>
+          <p lang="zh-CN">约化要说明怎样恢复原解，近似要说明怎样控制误差，松弛要给出有效的上界或下界。这些要求决定了智能体要在理论图谱中寻找哪些定理。文献引用提供检索线索，证明依赖说明推导用到了哪些结论。</p>
+          <p lang="en">Reduction requires a way to recover the original solution. Approximation needs error control. Relaxation calls for a valid upper or lower bound. These requirements guide the search for theorems. Citations point to relevant work, while proof dependencies identify the results used in a derivation.</p>
+        </article>
+        <article>
+          <h3><span lang="zh-CN">方法循环</span><span lang="en">Method loop</span></h3>
+          <p lang="zh-CN">理论改变了问题的表示，也决定了剩下哪些量需要计算或学习。智能体把候选算法写成程序，用独立结果核对答案，测量误差和成本。推导仍成立时，保留结论，比较不同的实现。</p>
+          <p lang="en">Theory changes the representation and determines which quantities still need to be computed or learned. Agents implement candidate algorithms, check answers against independent references and measure errors and costs. When the derivation holds, they compare alternative implementations.</p>
+        </article>
+        <article>
+          <h3><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></h3>
+          <p lang="zh-CN">如果两份输入经过同一种简化后完全相同，答案却不同，就需要找回被省略的区别。误差超出预期时，要重新检查误差界的前提。重复计算代价过高时，可以进一步推导复用条件。这些新命题又会改变下一轮算法。</p>
+          <p lang="en">If two inputs become identical after a transformation but require different answers, the representation lost a necessary distinction. Excess error prompts a review of the assumptions behind the bound. Repeated work raises questions about safe reuse. Each new claim can change the next algorithm.</p>
+        </article>
+      </div>
+      <div class="trajectory">
+        <h3><span lang="zh-CN">程序化研究轨迹</span><span lang="en">Research trajectories</span></h3>
+        <p lang="zh-CN">Code Agent 可以记录每次代码修改和测试结果。Theory2Method 还把研究问题、定理前提、数学推导、可执行代码、实验反馈和修订理由串联起来。这样，读者能从一次代码修改追溯到促成它的反例或证明。</p>
+        <p lang="en">A coding agent can record edits and test results. Theory2Method also links the research question, theorem assumptions, derivation, executable code, experimental feedback and reasons for revision. A reader can trace an edit back to the counterexample or proof that motivated it.</p>
+        <p lang="zh-CN">经过筛选和复核，这些轨迹可以作为预训练、后训练或知识蒸馏的候选数据。使用这些轨迹能否提高模型能力，仍需训练实验验证。</p>
+        <p lang="en">After screening and verification, these trajectories are candidates for pre-training, post-training or knowledge distillation. Whether they improve model capabilities remains an open experimental question.</p>
+      </div>
+      <div class="application">
+        <h3><span lang="zh-CN">应用方向</span><span lang="en">Applications</span></h3>
+        <div>
+          <p lang="zh-CN">在科学计算中，理论可以决定求解器需要计算哪些量。在大模型后训练中，理论可以帮助判断有限反馈能提供哪些可靠的训练信号。</p>
+          <p lang="en">In scientific computing, theory can determine what a solver needs to compute. In language model post-training, it can clarify which training signals limited feedback can reliably provide.</p>
+          <a class="out" href="https://r7657574-cmd.github.io/projects/theory2method/"><span lang="zh-CN">科学计算方向的论文摘要与核心代码</span><span lang="en">Scientific computing paper abstract and core code</span><span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="work">
-      <div class="section-heading reveal">
-        <h2>Three projects, one research question</h2>
-        <p>How can an agent identify the right structure before choosing or constructing a method?</p>
-      </div>
-
-      <article class="project project-fuse reveal" id="fuse">
-        <div class="project-intro">
+    <section id="work" class="section">
+      <h2 id="directions"><span lang="zh-CN">研究项目</span><span lang="en">Selected projects</span></h2>
+      <article class="row" id="post-training">
+        <div>
+          <h3><span lang="zh-CN">弱监督后训练</span><span lang="en">Weakly supervised post-training</span></h3>
+          <p class="meta">Theory2Method · LoRA</p>
+        </div>
+        <div>
+          <h4><span lang="zh-CN">只知道一句话里标对了几个词，能学会逐词标注吗？</span><span lang="en">Can a model learn word labels from sentence scores?</span></h4>
+          <p lang="zh-CN">给同一句请求尝试几种标法，每次只反馈标对的词数。用已有标注模拟这种反馈，找出所有符合分数的标法中一致的位置，再用其他句子的证据估计剩余标签。用这些标签训练 LoRA 后，模型在部署时直接生成标注结果。</p>
+          <p lang="en">Each attempt to label a request receives only the number of correctly tagged words, simulated from annotated examples. I keep labels on which every assignment consistent with the scores agrees, then estimate the rest using evidence from other sentences. After LoRA training, the model generates the tags directly.</p>
+        </div>
+      </article>
+      <article class="row" id="gdm">
+        <div>
+          <h3>GDM</h3>
+          <p class="meta"><span lang="zh-CN">科学机器学习</span><span lang="en">Scientific machine learning</span></p>
+        </div>
+        <div>
+          <h4><span lang="zh-CN">五种求解器共用一个网络生成离散梯度</span><span lang="en">One network generates discrete gradients for five solvers</span></h4>
+          <p lang="zh-CN">网络根据材料系数和原有离散算子生成局部梯度矩阵。每种求解器保留自己的未知量和稀疏连接。训练信号来自通量平衡、梯度可积性等方程条件。</p>
+          <p lang="en">The network generates local gradient matrices from material coefficients and the original discrete operators. Each solver keeps its own unknowns and sparsity pattern. Flux balance and gradient integrability provide the training signal.</p>
+        </div>
+      </article>
+      <article class="row" id="graph-repair">
+        <div>
+          <h3>CARE</h3>
+          <p class="meta"><span lang="zh-CN">第一作者 · ICGNC</span><span lang="en">First author · ICGNC</span></p>
+        </div>
+        <div>
+          <h4><span lang="zh-CN">多智能体协作修复受损网络</span><span lang="en">Multi-agent repair of damaged networks</span></h4>
+          <p lang="zh-CN">智能体把自然语言中的成本、时延和连通性要求转成可计算的目标与约束。它们在受损图的副本上比较桥接、生成树等方案，再检查修复后的网络是否连通，是否遵守每条边的限制。</p>
+          <p lang="en">Agents translate requests about cost, latency and connectivity into objectives and constraints. They compare bridging and spanning-tree plans on copies of the damaged graph, then check connectivity and all required or forbidden edges.</p>
+          <a class="out" href="https://r7657574-cmd.github.io/projects/graph-connectivity/"><span lang="zh-CN">论文全文与核心代码</span><span lang="en">Manuscript and core code</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="row" id="fuse">
+        <div>
           <h3>FUSE</h3>
-          <p class="project-subtitle">Structured execution from empirical categories</p>
-          <p class="project-summary">
-            FUSE explores an agent paradigm that learns reusable, scoped regularities from
-            documents, interfaces, interactions, and counterexamples—then revalidates them
-            locally before acting in a new environment.
-          </p>
-          <div class="project-actions">
-            <a class="button button-primary" href="projects/fuse/">Explore the research direction</a>
-            <a class="button button-quiet" href="projects/fuse/#current-progress">Current progress</a>
-          </div>
+          <p class="meta"><span lang="zh-CN">跨工具规划</span><span lang="en">Planning across tools</span></p>
         </div>
-        <div class="contribution-list" aria-label="FUSE core ideas">
-          <div class="contribution">
-            <span>1</span>
-            <div>
-              <h4>Category agents beyond a fixed ontology</h4>
-              <p>Categories are revised from operational consequences and future tasks, so the state distinctions, atomic actions, and relations remain tied to what an agent must actually do.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>2</span>
-            <div>
-              <h4>Empirical categories with scoped effects</h4>
-              <p>Local experience retains provenance, applicability, conflict, and dependency. Reusable conclusions can compose across tasks, while uncertainty becomes a concrete observation or validation request.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>3</span>
-            <div>
-              <h4>Mathematical representation as a guide</h4>
-              <p>Compositional representations expose missing observations and construction obligations. The longer-term aim is to turn those obligations into reliable plans for long-horizon agents and scientific workflows.</p>
-            </div>
-          </div>
+        <div>
+          <h4><span lang="zh-CN">工具的权限变化后，哪些步骤需要重新验证？</span><span lang="en">Which steps need a new check when permissions change?</span></h4>
+          <p lang="zh-CN">智能体从文档和调用记录中提取每步操作的前提与结果。换到新环境时，它沿着步骤之间的依赖关系，找出需要重新确认的权限和资源，在执行前逐项核验。</p>
+          <p lang="en">Agents learn prerequisites and effects from documentation and interaction histories. In a new environment, they trace dependencies between steps to identify and check the permissions and resources needed before acting.</p>
+          <a class="out" href="https://r7657574-cmd.github.io/projects/fuse/"><span lang="zh-CN">项目介绍</span><span lang="en">Project overview</span><span aria-hidden="true">↗</span></a>
         </div>
       </article>
-
-      <article class="project project-t2m reveal" id="theory2method">
-        <div class="project-intro">
-          <h3>Theory2Method</h3>
-          <p class="project-subtitle">Auditable Multi-Agent Reasoning for Theory-First PDE Solver Design</p>
-          <p class="project-summary">
-            A theory-first workflow that searches for applicable mathematics, translates it into
-            solver-relevant structure, and lets the remaining computation determine the method.
-          </p>
-          <div class="project-actions">
-            <a class="button button-primary" href="projects/theory2method/">View core logic</a>
-            <button class="button button-quiet" type="button" data-dialog-open="t2m-abstract">Read abstract</button>
-          </div>
-          <div class="release-note">
-            <strong>Public boundary</strong>
-            <span>Only the abstract and a clean-room logical core are published. The paper, prompts, run traces, private validators, and experiment artifacts remain private.</span>
-          </div>
-        </div>
-        <div class="contribution-list" aria-label="Theory2Method core contributions">
-          <div class="contribution">
-            <span>1</span>
-            <div>
-              <h4>Theory before architecture</h4>
-              <p>Search original sources by premise match and computational relevance before choosing a solver family or model architecture.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>2</span>
-            <div>
-              <h4>Typed unresolved computation</h4>
-              <p>Record applicability, representation, theory-fixed relations, preserved properties, and the unresolved computation that determines the numerical or learned route.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>3</span>
-            <div>
-              <h4>Method construction and dual validation</h4>
-              <p>Construct the method around what theory leaves unresolved, then evaluate mathematical validity separately from computational effectiveness.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="project project-graph reveal" id="graph-repair">
-        <div class="project-intro">
-          <h3 class="long-title">Multi-Agent Large Language Models for Connectivity Restoration in Damaged Graphs</h3>
-          <p class="project-subtitle">Intent-aware structural repair for damaged graphs</p>
-          <p class="project-summary">
-            A graph-repair workflow that grounds natural-language intent in the damaged topology,
-            explicit edge constraints, and transparent repair objectives before selecting a strategy.
-          </p>
-          <div class="project-actions">
-            <a class="button button-primary" href="projects/graph-connectivity/">Explore the project</a>
-          </div>
-          <div class="release-note">
-            <strong>Public boundary</strong>
-            <span>The manuscript and a compact, safety-hardened core are public. Provider code, private prompts, datasets, and the full experiment harness are omitted.</span>
-          </div>
-        </div>
-        <div class="contribution-list" aria-label="Graph connectivity restoration core contributions">
-          <div class="contribution">
-            <span>1</span>
-            <div>
-              <h4>Graph structure as shared evidence</h4>
-              <p>Connected components, positions, forbidden edges, and required connections define the repair state; decisions are grounded in these objects rather than inferred from prose alone.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>2</span>
-            <div>
-              <h4>Intent becomes explicit objectives</h4>
-              <p>Preferences such as low cost or low latency are translated into inspectable priorities over connectivity, added edge length, path efficiency, and robustness.</p>
-            </div>
-          </div>
-          <div class="contribution">
-            <span>3</span>
-            <div>
-              <h4>Plans are selected and verified on the graph</h4>
-              <p>Transparent bridge, component-tree, latency, and compositional candidates are compared on graph copies; the selected edit plan is checked again against connectivity and hard constraints.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
     </section>
 
-    <section class="section directions" id="directions">
-      <div class="section-heading reveal">
-        <h2>What comes next</h2>
-      </div>
-      <div class="direction-grid">
-        <article class="direction-card reveal">
-          <span class="direction-number">A</span>
-          <h3>FUSE beyond isolated tasks</h3>
-          <p>Build agents that carry scoped experience across long workflows, adapt it to unfamiliar tools and APIs, identify missing evidence, and verify locally before committing an action.</p>
-          <p class="direction-use"><strong>Potential settings:</strong> multi-tool automation, heterogeneous software workflows, scientific and engineering assistants.</p>
-        </article>
-        <article class="direction-card reveal">
-          <span class="direction-number">B</span>
-          <h3>Theory2Method beyond PDEs</h3>
-          <p>Generalize the theory-to-method workflow so mathematical structure can suggest better representations, decompositions, objectives, and validation criteria across scientific domains.</p>
-          <p class="direction-use"><strong>Target domains:</strong> optimization, image processing, operations research, and game-theoretic decision problems.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact section" id="contact">
-      <div class="contact-copy reveal">
-        <h2>Interested in auditable agents or theory-guided methods?</h2>
-        <p>I welcome conversations about research collaboration and research internships.</p>
-      </div>
-      <div class="contact-links reveal">
-        <a href="mailto:wangruilin231@mails.ucas.ac.cn">wangruilin231@mails.ucas.ac.cn <span>↗</span></a>
-        <a href="https://github.com/r7657574-cmd" rel="me">github.com/r7657574-cmd <span>↗</span></a>
-      </div>
+    <section class="section education" id="about">
+      <h2><span lang="zh-CN">教育经历</span><span lang="en">Education</span></h2>
+      <dl>
+        <div>
+          <dt><span lang="zh-CN">中国科学院大学</span><span lang="en">University of Chinese Academy of Sciences</span></dt>
+          <dd><span lang="zh-CN">数学与应用数学本科，预计 2027 年毕业</span><span lang="en">Undergraduate in Mathematics and Applied Mathematics, expected graduation in 2027</span></dd>
+        </div>
+        <div>
+          <dt><span lang="zh-CN">中国科学院自动化研究所</span><span lang="en">Institute of Automation, Chinese Academy of Sciences</span></dt>
+          <dd><span lang="zh-CN">模式识别与智能系统，本博贯通培养（本科阶段）</span><span lang="en">Undergraduate stage of the integrated undergraduate-to-PhD program in Pattern Recognition and Intelligent Systems</span></dd>
+        </div>
+        <div>
+          <dt><span lang="zh-CN">新加坡国立大学</span><span lang="en">National University of Singapore</span></dt>
+          <dd><span lang="zh-CN">访学，2026 年 1 月至 5 月</span><span lang="en">Visiting student, January–May 2026</span></dd>
+        </div>
+      </dl>
     </section>
   </main>
-
-  <footer>
-    <span>© <span data-year></span> Ruilin Wang</span>
-    <span>Core research snapshots, deliberately scoped.</span>
-  </footer>
-
-  <dialog class="abstract-dialog" id="t2m-abstract" aria-labelledby="abstract-title">
-    <div class="dialog-topline">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="Close abstract">×</button>
+  <footer id="contact">
+    <div class="wrap">
+      <h2><span lang="zh-CN">联系方式</span><span lang="en">Contact</span></h2>
+      <div class="links">
+        <a href="mailto:wangruilin231@mails.ucas.ac.cn">wangruilin231@mails.ucas.ac.cn<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/r7657574-cmd" rel="me">GitHub<span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="back" href="#top"><span lang="zh-CN">返回顶部</span><span lang="en">Back to top</span><span aria-hidden="true">↑</span></a>
     </div>
-    <h2 id="abstract-title">Theory2Method</h2>
-    <p>
-      Partial differential equations (PDEs) underpin models of transport, diffusion, fluids,
-      elasticity, and many other physical systems, while AI4PDE increasingly seeks reusable
-      learned solvers for parameterized PDE families. Most neural PDE pipelines, however,
-      select a representation or model architecture before determining whether mathematical
-      theory can fundamentally restructure the computational problem. We introduce
-      Theory2Method, a multi-agent system that uses mathematical theory upstream of solver
-      selection. All tasks start from the same task-independent taxonomy of broad mathematical
-      theory categories and a common original-source search environment. A Theory Search Agent
-      retrieves candidate mathematical results and selects theories whose assumptions match the
-      target PDE and whose conclusions have plausible computational relevance. A Method Design
-      Agent then grounds the selected theory into solver-relevant computational structure,
-      applicability conditions, and a typed unresolved computation. A deterministic type-aware
-      selector uses this unresolved computation to choose a numerical or learned implementation
-      route, while coupled validators assess both theory-instance validity and method
-      effectiveness. Across a diverse PDE portfolio, the resulting methods include exact
-      numerical transformations, structure-guided learned solvers, and rejection of
-      mathematically inadmissible proposals. The retained learned methods improve their
-      prespecified matched comparators while satisfying the corresponding theory-derived
-      validity conditions. These results demonstrate a practical role for large language model
-      agents in AI4PDE beyond architecture or hyperparameter search: using mathematical theory
-      to determine the representation, prediction target, and computational allocation before
-      model training.
-    </p>
-    <p class="dialog-note">Only this abstract is public. The manuscript remains private while under review.</p>
-  </dialog>
-
-  <script src="script.js"></script>
+  </footer>
 </body>
 </html>
