@@ -7,8 +7,9 @@
   <meta name="description" content="王瑞麟 Ruilin Wang · 中国科学院大学。Theory2Method 项目发起人，研究智能体设计、大模型后训练与 AI for Science。">
   <title>王瑞麟 · Ruilin Wang</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M4 30C4 8 21 11 30 30S56 52 56 30C56 8 39 11 30 30S4 52 4 30' stroke='%233843ae' stroke-width='5' fill='none'/%3E%3Ccircle cx='30' cy='30' r='5' fill='%23e56933'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="portfolio.css?v=27-2">
-  <script src="portfolio.js?v=27-2" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=27-3">
+  <script src="matrix.js?v=27-3" defer></script>
+  <script src="portfolio.js?v=27-3" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
@@ -50,8 +51,8 @@
 
     <section class="section" id="theory2method" aria-labelledby="project">
       <div id="architecture">
-        <iframe id="diagram" title="Theory2Method 动态架构图" src="architecture.html?v=27-2" height="785"></iframe>
-        <a class="external text" id="standalone" href="architecture.html?v=27-2" target="_blank" rel="noopener"><span lang="zh-CN">单独打开架构图</span><span lang="en">Open interactive figure in Chinese</span></a>
+        <iframe id="diagram" title="Theory2Method 动态架构图" src="architecture.html?v=27-3" height="460"></iframe>
+        <a class="external text" id="standalone" href="architecture.html?v=27-3" target="_blank" rel="noopener"><span lang="zh-CN">单独打开架构图</span><span lang="en">Open interactive figure in Chinese</span></a>
       </div>
       <div class="spread front">
         <div>
@@ -75,10 +76,10 @@
         <div class="reading">
           <article id="theory-loop">
             <h3><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></h3>
-            <p lang="zh-CN">基本理论变换有两层含义。一是把原问题转化为一个更容易求解的问题，二是说明如何利用新问题的解来回答原来的问题。选择哪种变换，决定了接下来要证明什么。</p>
-            <p lang="en">A transformation has two parts. It gives us an easier problem and tells us how its solution answers the original question. The choice of transformation determines what we need to prove.</p>
-            <p lang="zh-CN">约化需要证明简化后保留的信息足以恢复答案。近似需要估计简化计算所引入的误差对最终结果的影响。松弛则需要证明放宽约束后得到的最优值是原问题最优值的上界还是下界。</p>
-            <p lang="en">A reduction must preserve enough information to recover the answer. An approximation requires an estimate of how errors affect the final result. A relaxation needs a proof of which way the new optimum bounds the original one.</p>
+            <p lang="zh-CN">基本理论变换给出一种新的求法，也指出这种求法要成立，需要证明什么。我们可以改变问题的表示，也可以重新设计观测，或把实际目标转化为模型的训练目标。</p>
+            <p lang="en">A theoretical transformation suggests a way to solve a problem and identifies what we must prove to justify it. We can change the representation, redesign what we observe, or translate a practical objective into a training loss.</p>
+            <p lang="zh-CN">做等价约化时，要证明保留的信息足以恢复答案。设计观测时，要找出哪些原本无法区分的情形会给出不同的答案，再证明新增的观测足以区分它们。设计训练目标时，则要说明在什么条件下，降低训练损失也能改善最终决策。</p>
+            <p lang="en">A reduction must preserve enough information to recover the answer. When designing measurements, we look for cases that appear identical but require different answers, then prove that the new measurements distinguish them. For a training loss, we ask under what conditions reducing it leads to better decisions.</p>
             <details>
               <summary><span lang="zh-CN">沿理论图谱检索定理</span><span lang="en">Searching the theory graph</span></summary>
               <p lang="zh-CN">选定一种基本理论变换后，我们往往知道需要证明什么，却未必知道该用哪条定理。同一种数学关系在不同领域里可能有不同的名称。两条定理的结论很相近，所需的假设却可能相差很远。</p>
@@ -112,23 +113,53 @@
         </div>
       </div>
 
+      <figure id="matrix" aria-labelledby="atlas-title" class="atlas" hidden>
+        <figcaption>
+          <h3 id="atlas-title" tabindex="-1"><span lang="zh-CN">理论图谱</span><span lang="en">Theory graph</span></h3>
+          <div class="atlas-tabs" role="group" aria-labelledby="atlas-title">
+            <button type="button" data-matrix="paths"><span lang="zh-CN">跨领域推导</span><span lang="en">Derivations</span></button>
+            <button type="button" data-matrix="fields"><span lang="zh-CN">学科交叉</span><span lang="en">Shared literature</span></button>
+            <button type="button" data-matrix="math"><span lang="zh-CN">数学关系</span><span lang="en">Mathematics</span></button>
+          </div>
+        </figcaption>
+        <div class="atlas-body">
+          <div class="atlas-plot">
+            <canvas id="atlas-grid" tabindex="0" role="img" aria-describedby="atlas-use"></canvas>
+            <div class="atlas-scale"><span>0</span><i></i><span id="atlas-max"></span><span id="atlas-order"></span></div>
+          </div>
+          <div class="atlas-info">
+            <p id="atlas-description"></p>
+            <label id="atlas-filter" hidden><span lang="zh-CN">关系</span><span lang="en">Relation</span><select id="atlas-layer"></select></label>
+            <div class="atlas-axes">
+              <label><span id="atlas-row-name"></span><select id="atlas-row"></select></label>
+              <label><span id="atlas-col-name"></span><select id="atlas-col"></select></label>
+            </div>
+            <output id="atlas-value" for="atlas-row atlas-col"></output>
+            <div id="atlas-path"></div>
+            <p id="atlas-use" lang="zh-CN">点选方格或用方向键查看关系。颜色越深，记录越多。空白表示当前图谱尚无记录。</p>
+            <p id="atlas-use-en" lang="en">Select a cell or use the arrow keys. Darker cells have more records. Blank cells have no records in this view.</p>
+          </div>
+        </div>
+      </figure>
       <article class="spread note">
-        <h3><span lang="zh-CN">可以独立复用的定理</span><span lang="en">Theorems beyond one algorithm</span></h3>
+        <h3><span lang="zh-CN">解决实际问题的算法</span><span lang="en">Algorithms for practical problems</span></h3>
         <div>
-          <p lang="zh-CN">把具体解法所依赖的数学关系抽象出来，就可以研究它能否推广到一整类问题。由此提出的猜想一旦得到证明，就可能成为新理论的起点。</p>
-          <p lang="en">Once we isolate the mathematical relation behind a solution, we can ask whether it extends to a whole class of problems. Proving such a conjecture may be the start of a new theory.</p>
-          <details>
-            <summary><span lang="zh-CN">沿用原算法时，新理论有什么价值？</span><span lang="en">Why keep a result if the algorithm stays the same?</span></summary>
-            <p lang="zh-CN">一条新的误差估计可以比原来的估计更准确，计算它却可能比直接求解还费时。这时，沿用原算法有充分的理由。新的估计同样值得保留。它指出了误差主要来自哪里，下一步就可以研究，能否只用少量计算估计这一部分误差。</p>
-            <p lang="en">A tighter error estimate may cost more to compute than solving the problem directly. We can keep the original algorithm and still learn from the estimate. It identifies the dominant source of error, which suggests studying how to estimate just that contribution cheaply.</p>
-          </details>
+          <p lang="zh-CN">面对一个实际问题，我们先找出最影响求解效率或结果质量的环节。弄清哪些信息决定最终答案后，就有机会省去重复计算，或从已有数据中提取原先被忽略的训练信号。新算法最终要回到原任务上，用完整的求解时间和结果质量来衡量改进。</p>
+          <p lang="en">We identify the part of a task that most affects cost or quality. Knowing which information determines the answer can help us avoid repeated work or uncover training signals in existing data. We evaluate the resulting algorithm on the original task, measuring end-to-end time and output quality.</p>
+        </div>
+      </article>
+      <article class="spread note">
+        <h3><span lang="zh-CN">独立复用的定理</span><span lang="en">Reusable theorems</span></h3>
+        <div>
+          <p lang="zh-CN">把具体解法所依赖的数学关系抽象出来，就可以研究它能否推广到一整类问题。一旦证明了这个猜想，其他研究者只需核对定理的假设，就能在新的问题中使用这一结论，无须沿用最初的算法。</p>
+          <p lang="en">Once we isolate the mathematical relation behind a solution, we can ask whether it extends to a whole class of problems. A proof lets others apply the theorem wherever its assumptions hold, independently of the original algorithm.</p>
         </div>
       </article>
       <article class="spread note">
         <h3><span lang="zh-CN">程序化研究轨迹</span><span lang="en">Research trajectories</span></h3>
         <div>
-          <p lang="zh-CN">Code Agent 可以记录每次代码修改和测试结果。Theory2Method 还把研究问题、定理前提、数学推导、可执行代码、实验反馈和修订理由串联起来。这样，读者能从一次代码修改追溯到促成它的反例或证明。</p>
-          <p lang="en">A coding agent can record edits and tests. Theory2Method also links the question, assumptions, derivation, executable code, experimental results and reasons for revision. A reader can trace an edit back to the counterexample or proof that motivated it.</p>
+          <p lang="zh-CN">和 Code Agent 一样，Theory2Method 可以记录每次代码修改和测试结果。更进一步，它还把研究问题、定理前提、数学推导、可执行代码、实验反馈和修订理由串联起来。这样，读者能从一次代码修改追溯到促成它的反例或证明。</p>
+          <p lang="en">A coding agent can record edits and tests. Theory2Method goes further by linking the question, assumptions, derivation, executable code, experimental results and reasons for revision. A reader can trace an edit back to the counterexample or proof that motivated it.</p>
           <p lang="zh-CN">这些记录保留了模型如何提出猜想、如何发现原来的解释不够充分、又如何修正解法。经过筛选和复核，它们可以作为预训练、后训练与知识蒸馏的候选数据。</p>
           <p lang="en">The records show how an agent proposes a conjecture, finds a gap in its explanation and revises a solution. After screening and verification, these trajectories can serve as candidate data for pre-training, post-training and distillation.</p>
         </div>
