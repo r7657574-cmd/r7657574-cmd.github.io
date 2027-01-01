@@ -3,187 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f4">
-  <meta name="description" content="王瑞麟 Ruilin Wang，中国科学院大学。Theory2Method 提出一种科学发现范式。理论推导改变算法设计，实验中的反例、误差与计算成本又推动理论修订。">
+  <meta name="theme-color" content="#fafaf7">
+  <meta name="description" content="王瑞麟 Ruilin Wang · 中国科学院大学。Theory2Method 项目发起人，研究智能体设计、大模型后训练与 AI for Science。">
   <title>王瑞麟 · Ruilin Wang</title>
-  <link rel="stylesheet" href="portfolio.css">
-  <script defer src="portfolio.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M4 30C4 8 21 11 30 30S56 52 56 30C56 8 39 11 30 30S4 52 4 30' stroke='%233843ae' stroke-width='5' fill='none'/%3E%3Ccircle cx='30' cy='30' r='5' fill='%23e56933'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="portfolio.css?v=27-1">
+  <script src="portfolio.js?v=27-1" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
-  <header class="wrap masthead">
-    <a class="wordmark" href="#top" aria-label="Ruilin Wang"><i>R</i><span>W</span></a>
+  <header class="wrap mast">
+    <a class="mark" href="#top" aria-label="王瑞麟 · Ruilin Wang">
+      <svg viewBox="0 0 54 36" aria-hidden="true"><path d="M3 18C4 4 17 1 26 18S49 32 50 18"/><path d="M3 18C4 32 18 35 26 18S49 4 50 18" stroke="#374db0"/><circle cx="26.4" cy="18" r="2.8" fill="#d76027" stroke="none"/></svg>
+    </a>
     <nav>
-      <a href="#theory2method"><span lang="zh-CN">研究主线</span><span lang="en">Research</span></a>
-      <a href="#work"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
+      <a href="#theory2method">Theory2Method</a>
+      <a href="#work"><span lang="zh-CN">研究应用</span><span lang="en">Applications</span></a>
+      <a href="#papers"><span lang="zh-CN">论文</span><span lang="en">Papers</span></a>
       <a href="#about"><span lang="zh-CN">教育经历</span><span lang="en">Education</span></a>
-      <a href="#contact"><span lang="zh-CN">联系</span><span lang="en">Contact</span></a>
     </nav>
-    <button id="language" type="button" hidden>English</button>
+    <button id="language" type="button" hidden><span lang="zh-CN">EN</span><span lang="en">中文</span></button>
   </header>
   <main id="main" class="wrap">
-    <section class="hero">
-      <div class="intro">
-        <h1>
+    <section class="hero" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">
           <span lang="zh-CN">王瑞麟 <small>Ruilin Wang</small></span>
           <span lang="en">Ruilin Wang <small>王瑞麟</small></span>
         </h1>
-        <p class="affiliation" lang="zh-CN">中国科学院大学 · 数学与应用数学</p>
-        <p class="affiliation" lang="en">Mathematics and Applied Mathematics<br>University of Chinese Academy of Sciences</p>
-        <p class="lead" lang="zh-CN">我的研究方向是科研智能体、科学计算和大模型后训练。</p>
-        <p class="lead" lang="en">I study AI agents for science, scientific computing and language model post-training.</p>
-        <p lang="zh-CN">我提出的 <a href="#theory2method">Theory2Method</a> 把理论推导和算法实验组织成一个研究循环。智能体从数学理论中推导出可用程序检验的假设，据此设计算法。运行中出现的反例、误差和计算成本，又会引出新的数学问题，推动理论修订。</p>
-        <p lang="en">I proposed <a href="#theory2method">Theory2Method</a> to bring mathematical reasoning and computational experiments into one research loop. Agents derive hypotheses they can test in code and use them to design algorithms. Counterexamples, errors and computational costs raise new mathematical questions and guide revisions to the theory.</p>
-        <div class="links">
-          <a href="mailto:wangruilin231@mails.ucas.ac.cn"><span lang="zh-CN">学术邮箱</span><span lang="en">Email</span><span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/r7657574-cmd" rel="me">GitHub<span aria-hidden="true">↗</span></a>
+        <p class="school"><span lang="zh-CN">中国科学院大学　数学与应用数学</span><span lang="en">Mathematics and Applied Mathematics · UCAS</span></p>
+        <p lang="zh-CN">我研究智能体设计、大模型后训练与 AI for Science。</p>
+        <p lang="zh-CN">我发起并主导了 <a class="text" href="#theory2method">Theory2Method</a>。我希望智能体在解决现实问题时，能从算法遇到的困难中发现更一般的理论，再用这些理论设计新的算法。</p>
+        <p lang="en">I study agent design, language model post-training and AI for Science.</p>
+        <p lang="en">I started and lead <a class="text" href="#theory2method">Theory2Method</a>. I want agents to uncover general principles from the difficulties they encounter when solving real problems, and to turn those principles into new algorithms.</p>
+        <div class="links" id="contact">
+          <a href="mailto:wangruilin231@mails.ucas.ac.cn">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            wangruilin231@mails.ucas.ac.cn
+          </a>
+          <a class="external" href="https://github.com/r7657574-cmd" rel="me">GitHub</a>
+        </div>
+      </div>
+      <figure class="ribbon">
+        <svg id="orbit" viewBox="0 0 600 398" aria-hidden="true">
+          <defs>
+            <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".12">
+              <stop stop-color="#364eb8"/><stop offset=".36" stop-color="#223c9e"/>
+              <stop offset=".55" stop-color="#6376d9"/><stop offset="1" stop-color="#39347e"/>
+            </linearGradient>
+          </defs>
+          <g id="lines" fill="none" stroke="url(#ink)"><path d="M62 257C22 106 212 67 300 199S575 340 538 141C509 8 353 105 300 199S99 393 62 257Z"/></g>
+          <g class="pointer" fill="none"><path d="M104 65H168L193 103"/><path d="M496 333H432L407 295"/></g>
+          <g fill="#ca5423"><circle cx="193" cy="103" r="3.1"/><circle cx="407" cy="295" r="3.1"/></g>
+          <circle id="traveler" cx="300" cy="199" r="6.3" fill="#ed6426" stroke="#fafaf7" stroke-width="2.2"/>
+        </svg>
+        <a data-go="theory" href="#theory-loop"><span lang="zh-CN">理论推导</span><span lang="en">Theory</span></a>
+        <a data-go="method" href="#method-loop"><span lang="zh-CN">算法设计</span><span lang="en">Method</span></a>
+        <button type="button" id="motion" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="play" d="M7 5l7 5-7 5Z"/></svg>
+        </button>
+      </figure>
+    </section>
+
+    <section class="section" id="theory2method" aria-labelledby="project">
+      <div class="spread front">
+        <div>
+          <h2 id="project">Theory<i>2</i>Method</h2>
+          <p class="sub"><span lang="zh-CN">理论推导与算法设计</span><span lang="en">From theory to algorithms and back</span></p>
+        </div>
+        <div class="opening">
+          <p lang="zh-CN">我们常常用已有的数学理论来设计算法。有时，设计算法的过程也会带来新的数学问题。解决一个实际问题，我们既希望找到高效可靠的算法，也希望从求解过程中发现更一般的规律。</p>
+          <p lang="en">We often draw on existing mathematics to design algorithms. Sometimes, designing an algorithm raises new mathematical questions. When solving a practical problem, we look for both an efficient, reliable method and principles that hold beyond the problem at hand.</p>
+          <p lang="zh-CN">Theory2Method（T2M）把理论推导和算法设计组织成一个主循环和两个局部循环。我们把科学探索中的“想”与“做”分开，让智能体在现有算法难以继续改进时，回到理论上重新研究问题的表示和求法。</p>
+          <p lang="en">Theory2Method (T2M) separates reasoning from experimentation. Two local loops develop the theory and the method. A main loop links them, so an agent can reconsider how to represent and solve the problem when tuning an algorithm stops helping.</p>
         </div>
       </div>
 
-      <section id="trace" class="trace" aria-labelledby="trace-title">
-        <div class="trace-heading">
-          <h2 id="trace-title"><span lang="zh-CN">Theory2Method 研究过程</span><span lang="en">Theory2Method in action</span></h2>
-          <span id="position" aria-hidden="true"></span>
+      <div id="loops" class="spread notebook">
+        <div class="switches" hidden>
+          <button type="button" data-loop="theory" aria-controls="theory-loop"><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></button>
+          <button type="button" data-loop="method" aria-controls="method-loop"><span lang="zh-CN">方法循环</span><span lang="en">Method loop</span></button>
+          <button type="button" data-loop="main" aria-controls="main-loop"><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></button>
         </div>
-        <div class="loops" hidden>
-          <button type="button" data-loop="main" aria-controls="stages"><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></button>
-          <button type="button" data-loop="theory" aria-controls="stages"><span lang="zh-CN">理论循环</span><span lang="en">Theory</span></button>
-          <button type="button" data-loop="method" aria-controls="stages"><span lang="zh-CN">方法循环</span><span lang="en">Method</span></button>
-        </div>
-        <div class="trace-body">
-          <div id="stages" hidden></div>
-          <div class="record" id="record" aria-live="polite" aria-atomic="true">
-            <h3 id="action">理论推导与算法设计</h3>
-            <p id="purpose">根据理论推导设计算法，再从求解结果中提出新的数学问题。</p>
-            <h4><span lang="zh-CN">依据</span><span lang="en">Evidence</span></h4>
-            <p id="evidence">定理前提、证明、程序和实验记录。</p>
-            <h4><span lang="zh-CN">如何修订</span><span lang="en">Revision</span></h4>
-            <p id="revision">遇到反例时检查理论假设，推导仍成立时改进实现。</p>
+        <div class="reading">
+          <div class="flow" role="img" hidden>
+            <div class="chain"><span></span><span></span><span></span><span></span></div>
+            <div class="return"><span></span></div>
           </div>
+          <article id="theory-loop">
+            <h3><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></h3>
+            <p lang="zh-CN">基本理论变换有两层含义。一是把原问题转化为一个更容易求解的问题，二是说明如何利用新问题的解来回答原来的问题。选择哪种变换，决定了接下来要证明什么。</p>
+            <p lang="en">A transformation has two parts. It gives us an easier problem and tells us how its solution answers the original question. The choice of transformation determines what we need to prove.</p>
+            <p lang="zh-CN">约化需要证明简化后保留的信息足以恢复答案。近似需要估计简化计算所引入的误差对最终结果的影响。松弛则需要证明放宽约束后得到的最优值是原问题最优值的上界还是下界。</p>
+            <p lang="en">A reduction must preserve enough information to recover the answer. An approximation requires an estimate of how errors affect the final result. A relaxation needs a proof of which way the new optimum bounds the original one.</p>
+            <details>
+              <summary><span lang="zh-CN">沿理论图谱检索定理</span><span lang="en">Searching the theory graph</span></summary>
+              <p lang="zh-CN">选定一种基本理论变换后，我们往往知道需要证明什么，却未必知道该用哪条定理。同一种数学关系在不同领域里可能有不同的名称。两条定理的结论很相近，所需的假设却可能相差很远。</p>
+              <p lang="en">We may know what to prove without knowing which theorem to use. Different fields can give the same relation different names. Two similar conclusions may also rely on very different assumptions.</p>
+              <p lang="zh-CN">理论图谱把定理、证明中用到的依据和由此得到的计算方法联系起来。设计初版算法时，智能体借助图谱寻找适用的定理，从中提取计算规则。修订算法时，智能体通过向上抽象寻找能够解释运行中所见现象的一般原理，再通过向下特化推导出新的求法。</p>
+              <p lang="en">The graph connects theorems to their premises and the methods they imply. An agent follows those connections to derive a rule for an initial algorithm. During revision, it seeks a general principle that explains the observations and specializes it to derive a new method.</p>
+            </details>
+          </article>
+          <article id="method-loop">
+            <h3><span lang="zh-CN">方法循环</span><span lang="en">Method loop</span></h3>
+            <p lang="zh-CN">理论结论在算法中可以发挥不同的作用。等价公式可以直接代替原来的计算，误差估计可以用来确定迭代何时停止，最优值的界可以帮助算法排除不可能更优的候选解。采用学习方法时，理论还可以限定模型需要预测的量，并给出从预测结果恢复所需输出的办法。</p>
+            <p lang="en">An equivalent formula can replace a computation. An error estimate can tell us when to stop iterating. A bound can rule out candidates that cannot improve the solution. For learned methods, theory can specify what the model needs to predict and how to recover the desired output.</p>
+            <details>
+              <summary><span lang="zh-CN">求解路线的选择与验证</span><span lang="en">Choosing and testing a method</span></summary>
+              <p lang="zh-CN">同一条计算规则往往有几种可行的求解路线。智能体在相同的输入和精度要求下检验不同的实现，核对最终答案，比较从准备到输出的总成本。只要原来的数学依据仍然成立，就可以保留推导，调整计算顺序、精度分配或中间结果的复用方式，再回到原任务上检验改动的效果。</p>
+              <p lang="en">Several algorithms may implement the same rule. The agent compares them on identical inputs and accuracy requirements, including preparation and output costs. As long as the derivation holds, it can change the order of computation, allocate precision differently or reuse intermediate results, then test the change on the original task.</p>
+            </details>
+          </article>
+          <article id="main-loop">
+            <h3><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></h3>
+            <p lang="zh-CN">主循环从算法的实际表现中寻找值得进一步研究的数学问题。要确定修订的方向，首先得弄清实际结果与理论预期究竟差在哪里。局部误差没有按预期的阶数下降时，需要检查推导所用的光滑性假设。局部误差符合预期，最终结果却不够准确时，则需要重新分析误差在后续计算中如何传播。</p>
+            <p lang="en">The main loop turns the gap between predictions and observations into a mathematical question. If local errors fail to decay at the predicted rate, the smoothness assumptions deserve a closer look. If local errors behave as expected but the final answer is inaccurate, we need to study how errors propagate through later computations.</p>
+            <details>
+              <summary><span lang="zh-CN">向上抽象与向下特化</span><span lang="en">Abstraction and specialization</span></summary>
+              <p lang="zh-CN">向上抽象，就是从求解过程中发现的现象出发，把原来针对某个算法的问题，改写成关于一类数学对象的命题。这样，我们可以暂时放下原有的计算步骤，直接研究决定所求结果的数学关系。</p>
+              <p lang="en">Abstraction starts with an observation about a particular algorithm and recasts it as a statement about a class of mathematical objects. This lets us study the relations that determine the answer independently of the original procedure.</p>
+              <p lang="zh-CN">向下特化是从一般原理出发，结合原任务的具体条件，重新推导求解方法。智能体先明确一般命题中的对象在原问题中分别对应什么，核对各项假设，再推导出算法可以直接使用的公式或判据。</p>
+              <p lang="en">Specialization brings a general principle back to the task. The agent identifies the objects that correspond to each part of the theorem, checks its assumptions and derives a formula or test that an algorithm can use.</p>
+            </details>
+          </article>
         </div>
-        <div class="routes" hidden>
-          <button type="button" id="branch"></button>
-          <button type="button" id="next"></button>
-        </div>
-      </section>
-    </section>
+      </div>
 
-    <section id="theory2method" class="section core">
-      <div class="section-heading">
-        <p class="eyebrow"><span lang="zh-CN">科学发现范式</span><span lang="en">A framework for scientific discovery</span></p>
-        <h2>Theory<span>2</span>Method</h2>
-      </div>
-      <div class="steps">
-        <article>
-          <h3><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></h3>
-          <p lang="zh-CN">约化要说明怎样恢复原解，近似要说明怎样控制误差，松弛要给出有效的上界或下界。这些要求决定了智能体要在理论图谱中寻找哪些定理。文献引用提供检索线索，证明依赖说明推导用到了哪些结论。</p>
-          <p lang="en">Reduction requires a way to recover the original solution. Approximation needs error control. Relaxation calls for a valid upper or lower bound. These requirements guide the search for theorems. Citations point to relevant work, while proof dependencies identify the results used in a derivation.</p>
-        </article>
-        <article>
-          <h3><span lang="zh-CN">方法循环</span><span lang="en">Method loop</span></h3>
-          <p lang="zh-CN">理论改变了问题的表示，也决定了剩下哪些量需要计算或学习。智能体把候选算法写成程序，用独立结果核对答案，测量误差和成本。推导仍成立时，保留结论，比较不同的实现。</p>
-          <p lang="en">Theory changes the representation and determines which quantities still need to be computed or learned. Agents implement candidate algorithms, check answers against independent references and measure errors and costs. When the derivation holds, they compare alternative implementations.</p>
-        </article>
-        <article>
-          <h3><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></h3>
-          <p lang="zh-CN">如果两份输入经过同一种简化后完全相同，答案却不同，就需要找回被省略的区别。误差超出预期时，要重新检查误差界的前提。重复计算代价过高时，可以进一步推导复用条件。这些新命题又会改变下一轮算法。</p>
-          <p lang="en">If two inputs become identical after a transformation but require different answers, the representation lost a necessary distinction. Excess error prompts a review of the assumptions behind the bound. Repeated work raises questions about safe reuse. Each new claim can change the next algorithm.</p>
-        </article>
-      </div>
-      <div class="trajectory">
+      <article class="spread note">
+        <h3><span lang="zh-CN">可以独立复用的定理</span><span lang="en">Theorems beyond one algorithm</span></h3>
+        <div>
+          <p lang="zh-CN">把具体解法所依赖的数学关系抽象出来，就可以研究它能否推广到一整类问题。由此提出的猜想一旦得到证明，就可能成为新理论的起点。</p>
+          <p lang="en">Once we isolate the mathematical relation behind a solution, we can ask whether it extends to a whole class of problems. Proving such a conjecture may be the start of a new theory.</p>
+          <details>
+            <summary><span lang="zh-CN">沿用原算法时，新理论有什么价值？</span><span lang="en">Why keep a result if the algorithm stays the same?</span></summary>
+            <p lang="zh-CN">一条新的误差估计可以比原来的估计更准确，计算它却可能比直接求解还费时。这时，沿用原算法有充分的理由。新的估计同样值得保留。它指出了误差主要来自哪里，下一步就可以研究，能否只用少量计算估计这一部分误差。</p>
+            <p lang="en">A tighter error estimate may cost more to compute than solving the problem directly. We can keep the original algorithm and still learn from the estimate. It identifies the dominant source of error, which suggests studying how to estimate just that contribution cheaply.</p>
+          </details>
+        </div>
+      </article>
+      <article class="spread note">
         <h3><span lang="zh-CN">程序化研究轨迹</span><span lang="en">Research trajectories</span></h3>
-        <p lang="zh-CN">Code Agent 可以记录每次代码修改和测试结果。Theory2Method 还把研究问题、定理前提、数学推导、可执行代码、实验反馈和修订理由串联起来。这样，读者能从一次代码修改追溯到促成它的反例或证明。</p>
-        <p lang="en">A coding agent can record edits and test results. Theory2Method also links the research question, theorem assumptions, derivation, executable code, experimental feedback and reasons for revision. A reader can trace an edit back to the counterexample or proof that motivated it.</p>
-        <p lang="zh-CN">经过筛选和复核，这些轨迹可以作为预训练、后训练或知识蒸馏的候选数据。使用这些轨迹能否提高模型能力，仍需训练实验验证。</p>
-        <p lang="en">After screening and verification, these trajectories are candidates for pre-training, post-training or knowledge distillation. Whether they improve model capabilities remains an open experimental question.</p>
-      </div>
-      <div class="application">
-        <h3><span lang="zh-CN">应用方向</span><span lang="en">Applications</span></h3>
         <div>
-          <p lang="zh-CN">在科学计算中，理论可以决定求解器需要计算哪些量。在大模型后训练中，理论可以帮助判断有限反馈能提供哪些可靠的训练信号。</p>
-          <p lang="en">In scientific computing, theory can determine what a solver needs to compute. In language model post-training, it can clarify which training signals limited feedback can reliably provide.</p>
-          <a class="out" href="https://r7657574-cmd.github.io/projects/theory2method/"><span lang="zh-CN">科学计算方向的论文摘要与核心代码</span><span lang="en">Scientific computing paper abstract and core code</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="section">
-      <h2 id="directions"><span lang="zh-CN">研究项目</span><span lang="en">Selected projects</span></h2>
-      <article class="row" id="post-training">
-        <div>
-          <h3><span lang="zh-CN">弱监督后训练</span><span lang="en">Weakly supervised post-training</span></h3>
-          <p class="meta">Theory2Method · LoRA</p>
-        </div>
-        <div>
-          <h4><span lang="zh-CN">只知道一句话里标对了几个词，能学会逐词标注吗？</span><span lang="en">Can a model learn word labels from sentence scores?</span></h4>
-          <p lang="zh-CN">给同一句请求尝试几种标法，每次只反馈标对的词数。用已有标注模拟这种反馈，找出所有符合分数的标法中一致的位置，再用其他句子的证据估计剩余标签。用这些标签训练 LoRA 后，模型在部署时直接生成标注结果。</p>
-          <p lang="en">Each attempt to label a request receives only the number of correctly tagged words, simulated from annotated examples. I keep labels on which every assignment consistent with the scores agrees, then estimate the rest using evidence from other sentences. After LoRA training, the model generates the tags directly.</p>
-        </div>
-      </article>
-      <article class="row" id="gdm">
-        <div>
-          <h3>GDM</h3>
-          <p class="meta"><span lang="zh-CN">科学机器学习</span><span lang="en">Scientific machine learning</span></p>
-        </div>
-        <div>
-          <h4><span lang="zh-CN">五种求解器共用一个网络生成离散梯度</span><span lang="en">One network generates discrete gradients for five solvers</span></h4>
-          <p lang="zh-CN">网络根据材料系数和原有离散算子生成局部梯度矩阵。每种求解器保留自己的未知量和稀疏连接。训练信号来自通量平衡、梯度可积性等方程条件。</p>
-          <p lang="en">The network generates local gradient matrices from material coefficients and the original discrete operators. Each solver keeps its own unknowns and sparsity pattern. Flux balance and gradient integrability provide the training signal.</p>
-        </div>
-      </article>
-      <article class="row" id="graph-repair">
-        <div>
-          <h3>CARE</h3>
-          <p class="meta"><span lang="zh-CN">第一作者 · ICGNC</span><span lang="en">First author · ICGNC</span></p>
-        </div>
-        <div>
-          <h4><span lang="zh-CN">多智能体协作修复受损网络</span><span lang="en">Multi-agent repair of damaged networks</span></h4>
-          <p lang="zh-CN">智能体把自然语言中的成本、时延和连通性要求转成可计算的目标与约束。它们在受损图的副本上比较桥接、生成树等方案，再检查修复后的网络是否连通，是否遵守每条边的限制。</p>
-          <p lang="en">Agents translate requests about cost, latency and connectivity into objectives and constraints. They compare bridging and spanning-tree plans on copies of the damaged graph, then check connectivity and all required or forbidden edges.</p>
-          <a class="out" href="https://r7657574-cmd.github.io/projects/graph-connectivity/"><span lang="zh-CN">论文全文与核心代码</span><span lang="en">Manuscript and core code</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="row" id="fuse">
-        <div>
-          <h3>FUSE</h3>
-          <p class="meta"><span lang="zh-CN">跨工具规划</span><span lang="en">Planning across tools</span></p>
-        </div>
-        <div>
-          <h4><span lang="zh-CN">工具的权限变化后，哪些步骤需要重新验证？</span><span lang="en">Which steps need a new check when permissions change?</span></h4>
-          <p lang="zh-CN">智能体从文档和调用记录中提取每步操作的前提与结果。换到新环境时，它沿着步骤之间的依赖关系，找出需要重新确认的权限和资源，在执行前逐项核验。</p>
-          <p lang="en">Agents learn prerequisites and effects from documentation and interaction histories. In a new environment, they trace dependencies between steps to identify and check the permissions and resources needed before acting.</p>
-          <a class="out" href="https://r7657574-cmd.github.io/projects/fuse/"><span lang="zh-CN">项目介绍</span><span lang="en">Project overview</span><span aria-hidden="true">↗</span></a>
+          <p lang="zh-CN">Code Agent 可以记录每次代码修改和测试结果。Theory2Method 还把研究问题、定理前提、数学推导、可执行代码、实验反馈和修订理由串联起来。这样，读者能从一次代码修改追溯到促成它的反例或证明。</p>
+          <p lang="en">A coding agent can record edits and tests. Theory2Method also links the question, assumptions, derivation, executable code, experimental results and reasons for revision. A reader can trace an edit back to the counterexample or proof that motivated it.</p>
+          <p lang="zh-CN">这些记录保留了模型如何提出猜想、如何发现原来的解释不够充分、又如何修正解法。经过筛选和复核，它们可以作为预训练、后训练与知识蒸馏的候选数据。</p>
+          <p lang="en">The records show how an agent proposes a conjecture, finds a gap in its explanation and revises a solution. After screening and verification, these trajectories can serve as candidate data for pre-training, post-training and distillation.</p>
         </div>
       </article>
     </section>
 
-    <section class="section education" id="about">
-      <h2><span lang="zh-CN">教育经历</span><span lang="en">Education</span></h2>
+    <section class="section spread" id="work" aria-labelledby="directions">
+      <h2 id="directions"><span lang="zh-CN">研究应用</span><span lang="en">Applications</span></h2>
+      <div class="list">
+        <article id="computing">
+          <h3><span lang="zh-CN">科学计算与三维图像分析</span><span lang="en">Scientific computing and 3D imaging</span></h3>
+          <p lang="zh-CN">在多孔介质方程中，利用压力变量和界面运动定律，可以把随时间改变的求解区域变为固定区间。在岩石孔隙的三维 CT 分析中，我们研究改变边界条件后，哪些内部计算仍然可以共用。</p>
+          <p lang="en">For porous medium equations, pressure coordinates and an interface law turn a moving domain into a fixed interval. In 3D CT analysis of porous rocks, we study which internal computations remain valid when boundary conditions change.</p>
+          <a class="external text" href="https://r7657574-cmd.github.io/projects/theory2method/"><span lang="zh-CN">PDE 论文摘要与核心代码</span><span lang="en">PDE paper abstract and code</span></a>
+        </article>
+        <article id="post-training">
+          <h3><span lang="zh-CN">强化学习与大模型后训练</span><span lang="en">Reinforcement learning and post-training</span></h3>
+          <p lang="zh-CN">当一组回答都没有得到奖励时，失败记录还能提供哪些训练信号？在正确动作唯一且判定可靠的任务中，失败可以排除部分动作。我研究在什么采样条件下，可以据此估计策略梯度。</p>
+          <p lang="en">What can a group of unsuccessful responses teach a model? With a unique correct action and reliable feedback, failures rule out some actions. I study the sampling conditions under which those observations can inform a policy gradient estimate.</p>
+        </article>
+        <article id="optimization">
+          <h3><span lang="zh-CN">数值优化与离散优化</span><span lang="en">Numerical and discrete optimization</span></h3>
+          <p lang="zh-CN">在带容量约束的二次规划中，利用低秩结构减少需要联立求解的变量。在用电数据上，我把删减采样时段造成的风险低估问题进一步转化为时段选择问题，结合凸组合与集合覆盖，证明保留方案的最优性。</p>
+          <p lang="en">Low-rank structure reduces the number of coupled variables in a capacity-constrained quadratic program. In electricity data, I extended a risk assessment problem to choosing which time intervals to retain, combining convex combinations and set covering to prove optimality.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section spread" id="papers" aria-labelledby="papers-title">
+      <h2 id="papers-title"><span lang="zh-CN">论文</span><span lang="en">Papers</span></h2>
+      <div class="list">
+        <article id="graph-repair">
+          <div class="venue">CARE <span>ICGNC · Oral</span></div>
+          <h3 lang="en-US">Multi-Agent Large Language Models for Connectivity Restoration in Damaged Graphs</h3>
+          <p class="authors"><strong>Ruilin Wang</strong>, Xiaolin Ai, Yang Xu</p>
+          <div class="paper-links">
+            <a class="external text" href="https://r7657574-cmd.github.io/projects/graph-connectivity/manuscript.pdf">PDF</a>
+            <a class="external text" href="https://r7657574-cmd.github.io/projects/graph-connectivity/"><span lang="zh-CN">项目与代码</span><span lang="en">Project and code</span></a>
+          </div>
+        </article>
+        <article id="gdm">
+          <div class="venue">GDM</div>
+          <h3 lang="en-US">Learning Discrete Gradients Across PDE Solvers</h3>
+          <p lang="zh-CN">用一个共享网络为五种求解器生成离散梯度矩阵。每种求解器保留自己的未知量和稀疏连接。训练信号来自通量平衡、梯度可积性等方程条件。</p>
+          <p lang="en">One network generates discrete gradient matrices for five solvers. Each retains its own unknowns and sparsity pattern. Flux balance and gradient integrability provide the training signal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section spread" id="about" aria-labelledby="education">
+      <h2 id="education"><span lang="zh-CN">教育经历</span><span lang="en">Education</span></h2>
       <dl>
         <div>
           <dt><span lang="zh-CN">中国科学院大学</span><span lang="en">University of Chinese Academy of Sciences</span></dt>
-          <dd><span lang="zh-CN">数学与应用数学本科，预计 2027 年毕业</span><span lang="en">Undergraduate in Mathematics and Applied Mathematics, expected graduation in 2027</span></dd>
+          <dd class="date">2023 – 2027</dd>
+          <dd><span lang="zh-CN">数学与应用数学，本科在读</span><span lang="en">Undergraduate, Mathematics and Applied Mathematics</span></dd>
         </div>
         <div>
           <dt><span lang="zh-CN">中国科学院自动化研究所</span><span lang="en">Institute of Automation, Chinese Academy of Sciences</span></dt>
-          <dd><span lang="zh-CN">模式识别与智能系统，本博贯通培养（本科阶段）</span><span lang="en">Undergraduate stage of the integrated undergraduate-to-PhD program in Pattern Recognition and Intelligent Systems</span></dd>
+          <dd class="date"><span lang="zh-CN">2026.09 – 至今</span><span lang="en">Sep 2026 – present</span></dd>
+          <dd><span lang="zh-CN">模式识别与智能系统，本博贯通培养（本科阶段）</span><span lang="en">Pattern Recognition and Intelligent Systems, undergraduate stage of the integrated undergraduate-to-PhD program</span></dd>
         </div>
         <div>
           <dt><span lang="zh-CN">新加坡国立大学</span><span lang="en">National University of Singapore</span></dt>
-          <dd><span lang="zh-CN">访学，2026 年 1 月至 5 月</span><span lang="en">Visiting student, January–May 2026</span></dd>
+          <dd class="date">2026.01 – 2026.05</dd>
+          <dd><span lang="zh-CN">访问学习，随机运筹学与量化金融</span><span lang="en">Visiting student, stochastic operations research and quantitative finance</span></dd>
         </div>
       </dl>
     </section>
   </main>
-  <footer id="contact">
-    <div class="wrap">
-      <h2><span lang="zh-CN">联系方式</span><span lang="en">Contact</span></h2>
-      <div class="links">
-        <a href="mailto:wangruilin231@mails.ucas.ac.cn">wangruilin231@mails.ucas.ac.cn<span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/r7657574-cmd" rel="me">GitHub<span aria-hidden="true">↗</span></a>
-      </div>
-      <a class="back" href="#top"><span lang="zh-CN">返回顶部</span><span lang="en">Back to top</span><span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
+  <footer class="wrap"><span>王瑞麟　Ruilin Wang</span><a href="#top"><span lang="zh-CN">返回顶部</span><span lang="en">Back to top</span> ↑</a></footer>
 </body>
 </html>
