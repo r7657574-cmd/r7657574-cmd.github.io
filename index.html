@@ -7,8 +7,8 @@
   <meta name="description" content="王瑞麟 Ruilin Wang · 中国科学院大学。Theory2Method 项目发起人，研究智能体设计、大模型后训练与 AI for Science。">
   <title>王瑞麟 · Ruilin Wang</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M4 30C4 8 21 11 30 30S56 52 56 30C56 8 39 11 30 30S4 52 4 30' stroke='%233843ae' stroke-width='5' fill='none'/%3E%3Ccircle cx='30' cy='30' r='5' fill='%23e56933'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="portfolio.css?v=27-1">
-  <script src="portfolio.js?v=27-1" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=27-2">
+  <script src="portfolio.js?v=27-2" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip"><span lang="zh-CN">跳到正文</span><span lang="en">Skip to content</span></a>
@@ -32,10 +32,6 @@
           <span lang="en">Ruilin Wang <small>王瑞麟</small></span>
         </h1>
         <p class="school"><span lang="zh-CN">中国科学院大学　数学与应用数学</span><span lang="en">Mathematics and Applied Mathematics · UCAS</span></p>
-        <p lang="zh-CN">我研究智能体设计、大模型后训练与 AI for Science。</p>
-        <p lang="zh-CN">我发起并主导了 <a class="text" href="#theory2method">Theory2Method</a>。我希望智能体在解决现实问题时，能从算法遇到的困难中发现更一般的理论，再用这些理论设计新的算法。</p>
-        <p lang="en">I study agent design, language model post-training and AI for Science.</p>
-        <p lang="en">I started and lead <a class="text" href="#theory2method">Theory2Method</a>. I want agents to uncover general principles from the difficulties they encounter when solving real problems, and to turn those principles into new algorithms.</p>
         <div class="links" id="contact">
           <a href="mailto:wangruilin231@mails.ucas.ac.cn">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
@@ -44,28 +40,19 @@
           <a class="external" href="https://github.com/r7657574-cmd" rel="me">GitHub</a>
         </div>
       </div>
-      <figure class="ribbon">
-        <svg id="orbit" viewBox="0 0 600 398" aria-hidden="true">
-          <defs>
-            <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".12">
-              <stop stop-color="#364eb8"/><stop offset=".36" stop-color="#223c9e"/>
-              <stop offset=".55" stop-color="#6376d9"/><stop offset="1" stop-color="#39347e"/>
-            </linearGradient>
-          </defs>
-          <g id="lines" fill="none" stroke="url(#ink)"><path d="M62 257C22 106 212 67 300 199S575 340 538 141C509 8 353 105 300 199S99 393 62 257Z"/></g>
-          <g class="pointer" fill="none"><path d="M104 65H168L193 103"/><path d="M496 333H432L407 295"/></g>
-          <g fill="#ca5423"><circle cx="193" cy="103" r="3.1"/><circle cx="407" cy="295" r="3.1"/></g>
-          <circle id="traveler" cx="300" cy="199" r="6.3" fill="#ed6426" stroke="#fafaf7" stroke-width="2.2"/>
-        </svg>
-        <a data-go="theory" href="#theory-loop"><span lang="zh-CN">理论推导</span><span lang="en">Theory</span></a>
-        <a data-go="method" href="#method-loop"><span lang="zh-CN">算法设计</span><span lang="en">Method</span></a>
-        <button type="button" id="motion" hidden>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="play" d="M7 5l7 5-7 5Z"/></svg>
-        </button>
-      </figure>
+      <div class="research-intro">
+        <p lang="zh-CN">我研究智能体设计、大模型后训练与 AI for Science。</p>
+        <p lang="zh-CN">我发起并主导了 <a class="text" href="#theory2method">Theory2Method</a>。我希望智能体在解决现实问题时，能从算法遇到的困难中发现更一般的理论，再用这些理论设计新的算法。</p>
+        <p lang="en">I study agent design, language model post-training and AI for Science.</p>
+        <p lang="en">I started and lead <a class="text" href="#theory2method">Theory2Method</a>. I want agents to uncover general principles from the difficulties they encounter when solving real problems, and to turn those principles into new algorithms.</p>
+      </div>
     </section>
 
     <section class="section" id="theory2method" aria-labelledby="project">
+      <div id="architecture">
+        <iframe id="diagram" title="Theory2Method 动态架构图" src="architecture.html?v=27-2" height="785"></iframe>
+        <a class="external text" id="standalone" href="architecture.html?v=27-2" target="_blank" rel="noopener"><span lang="zh-CN">单独打开架构图</span><span lang="en">Open interactive figure in Chinese</span></a>
+      </div>
       <div class="spread front">
         <div>
           <h2 id="project">Theory<i>2</i>Method</h2>
@@ -86,10 +73,6 @@
           <button type="button" data-loop="main" aria-controls="main-loop"><span lang="zh-CN">主循环</span><span lang="en">Main loop</span></button>
         </div>
         <div class="reading">
-          <div class="flow" role="img" hidden>
-            <div class="chain"><span></span><span></span><span></span><span></span></div>
-            <div class="return"><span></span></div>
-          </div>
           <article id="theory-loop">
             <h3><span lang="zh-CN">理论循环</span><span lang="en">Theory loop</span></h3>
             <p lang="zh-CN">基本理论变换有两层含义。一是把原问题转化为一个更容易求解的问题，二是说明如何利用新问题的解来回答原来的问题。选择哪种变换，决定了接下来要证明什么。</p>
